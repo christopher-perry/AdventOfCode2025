@@ -2,7 +2,7 @@ package dayOne
 
 import parser.InputParser
 
-fun main() {
+open class DayOne() {
     var zeroCount = 0
     val instructions = InputParser.parseInput("dayOne.txt")
         .map { line ->
@@ -10,22 +10,29 @@ fun main() {
             line.drop(1).toInt() * direction
         }
     var currentPosition = 50
-    instructions.forEach { move ->
-        println("Current position: $currentPosition, moving $move")
-        currentPosition += move
-        // handle the passing 99/0, starting over cases
-        while (currentPosition !in 0..99) {
-            if (currentPosition > 99) {
-                currentPosition -= 100
+
+    open fun countZeros(): Int {
+        instructions.forEach { move ->
+            println("Current position: $currentPosition, moving $move")
+            currentPosition += move
+            // handle the passing 99/0, starting over cases
+            while (currentPosition !in 0..99) {
+                if (currentPosition > 99) {
+                    currentPosition -= 100
+                }
+                if (currentPosition < 0) {
+                    currentPosition += 100
+                }
+                println(currentPosition)
             }
-            if (currentPosition < 0) {
-                currentPosition += 100
+            if (currentPosition == 0) {
+                zeroCount++
             }
-            println(currentPosition)
         }
-        if (currentPosition == 0) {
-            zeroCount++
-        }
+        return zeroCount
     }
-    println(zeroCount)
+}
+
+fun main() {
+    println(DayOne().countZeros())
 }
