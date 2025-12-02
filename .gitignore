@@ -25,3 +25,8 @@ replay_pid*
 
 # Kotlin Gradle plugin data, see https://kotlinlang.org/docs/whatsnew20.html#new-directory-for-kotlin-data-in-gradle-projects
 .kotlin/
+build/
+target/
+
+# Don't accidentally commit any input files this time around.
+resources/input/
